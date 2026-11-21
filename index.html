@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartBus | Intelligent Mobility</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DotGothic16&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <style>
+      body {
+        font-family: 'Space Grotesk', sans-serif;
+        background-color: #020617;
+        margin: 0;
+        padding: 0;
+        transition: background-color 0.3s ease;
+      }
+      
+      /* Accessibility: High Contrast Mode */
+      .high-contrast {
+        background-color: #000 !important;
+        color: #fff !important;
+      }
+      .high-contrast .bg-slate-900, .high-contrast .bg-slate-950, .high-contrast .bg-slate-800 {
+        background-color: #000 !important;
+        border: 2px solid #fff !important;
+      }
+      .high-contrast .text-slate-400, .high-contrast .text-slate-500 {
+        color: #fff !important;
+      }
+      .high-contrast .text-blue-400, .high-contrast .text-emerald-400 {
+        color: #ff0 !important; /* High vis yellow */
+      }
+      .high-contrast .shadow-2xl, .high-contrast .shadow-xl {
+        box-shadow: none !important;
+      }
+
+      /* Visual Alerts for Hearing Impaired */
+      @keyframes flash-screen {
+        0%, 100% { border-color: transparent; }
+        50% { border-color: #3b82f6; }
+      }
+      .visual-alert-active {
+        border: 12px solid #3b82f6;
+        animation: flash-screen 0.5s ease-in-out infinite;
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      /* LED Display Font Simulation */
+      .font-led {
+        font-family: 'DotGothic16', sans-serif;
+      }
+
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.3s ease-out forwards;
+      }
+      
+      @keyframes pulse-slow {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(37, 99, 235, 0.2); }
+        50% { transform: scale(1.01); box-shadow: 0 0 40px rgba(37, 99, 235, 0.4); }
+      }
+      .animate-pulse-slow {
+        animation: pulse-slow 3s ease-in-out infinite;
+      }
+      
+      .map-host {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .leaflet-container {
+        background: #020617 !important;
+      }
+      /* Improved Map Aesthetics for road visibility */
+      .leaflet-tile {
+        filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(100%);
+      }
+      
+      .custom-bus-icon {
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.1s linear;
+      }
+      .bus-marker-body {
+        background: #2563eb;
+        border: 2px solid #fff;
+        border-radius: 12px;
+        padding: 6px;
+        box-shadow: 0 0 20px rgba(37,99,235,0.8);
+        color: white;
+      }
+      .custom-stop-icon {
+        background: #1e293b;
+        border: 2px solid #334155;
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      }
+      .route-glow {
+        filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.8));
+      }
+      
+      /* Large Icons adjustment */
+      .accessible-icons svg {
+        width: 32px !important;
+        height: 32px !important;
+      }
+    </style>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

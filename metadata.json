@@ -1,0 +1,10 @@
+{
+  "name": "SmartBus Occupancy Tracker",
+  "description": "A real-time bus occupancy monitoring dashboard that simulates hardware sensor inputs, visualizes seat availability, and uses Gemini AI for passenger flow analysis. Includes a reference C implementation for the hardware layer.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation",
+    "microphone"
+  ],
+  "majorCapabilities": []
+}
